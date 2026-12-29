@@ -57,3 +57,8 @@ Do not put engine binaries, proprietary engine source, paid assets, credentials,
 This initial foundation does not itself generate a finished commercial game. Unreal Editor automation, AI code generation, asset generation, multiplayer backend integration, mobile signing, and device-lab testing require additional adapters, credentials or local hardware and must be validated independently.
 
 See [ROADMAP.md](docs/ROADMAP.md), [VALIDATION.md](docs/VALIDATION.md), and [ADAPTERS.md](docs/ADAPTERS.md).
+
+
+## Survival prototype template
+
+A first Unreal Engine 5.9 C++ survival-game starter project is available at [templates/UnrealSurvivalPrototype](templates/UnrealSurvivalPrototype/README.md). It includes a third-person character, movement and interaction input, hunger/thirst/health stats, resource pickups, and a prototype inventory map. It is source scaffolding only: it still needs a level, art, animation, HUD, editor compilation and runtime validation in the target Unreal installation.
