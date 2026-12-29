@@ -22,13 +22,13 @@ This is a C++ starter project for the first playable survival-game vertical slic
 1. Copy this folder to a writable development location.
 2. Right-click `DSHSurvivalPrototype.uproject` and generate IDE project files (or use the Unreal project browser).
 3. Open the project and allow UnrealBuildTool to compile the module.
-4. Create a level, add a floor with collision, and place a few `ResourcePickup` actors with assigned meshes.
-5. Press Play. Use WASD, mouse, Space, Left Shift and E.
+4. Enable Python Editor Script Plugin and Editor Scripting Utilities, restart the editor, then run `Content/Python/create_survival_test_level.py` from Tools → Execute Python Script. This creates a greybox floor, shelter, PlayerStart, light and two visual resource markers.
+5. Replace the visual markers with Blueprint children of `AResourcePickup`, assign meshes, then press Play. Use WASD, mouse, Space, Left Shift and E.
 
 The C++ character has no art assets by design. Assign a skeletal mesh and animation Blueprint in a Blueprint child class for a production-ready character presentation. Add a HUD/UMG widget to display `SurvivalStats` and inventory values.
 
 ## Current limitations
 
-- No authored level, character mesh, animations, weapon system, enemy AI, crafting UI, save/load, networking, or mobile input is included yet.
+- No finished art level, character mesh, animations, weapon system, enemy AI, crafting UI, save/load, networking, or mobile input is included yet. A Python editor script can generate a basic greybox test level; its resource markers are not interactive pickups.
 - Inventory is an in-memory prototype map, not a persistent item/equipment framework.
 - This template has not yet been compiled in an Unreal 5.9 editor in the target user's environment. Treat it as source scaffolding until that build is verified.
