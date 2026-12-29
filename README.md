@@ -1,0 +1,59 @@
+# DSH Game Development Skill
+
+An AI-orchestrated game development skill for planning, building, testing, and packaging games with Unreal Engine and connected asset tools.
+
+**Project status:** Foundation / Phase 1. This repository provides workflows, project conventions, validation tools, and adapter contracts. It does not claim that unattended AAA production, mobile deployment, multiplayer infrastructure, or editor control is complete until each capability passes its integration tests.
+
+## Game targets
+
+- **AAA / large-scale games:** world design, missions, gameplay systems, cinematic pipelines, streaming levels, performance budgets.
+- **Mobile games:** Android and iOS targets, touch controls, UI scaling, device tiers, memory / thermal / battery budgets.
+- **FPS / TPS shooters:** player controllers, weapon handling, aiming, recoil, damage, bots, animation, networking-ready architecture.
+- **Survival games:** inventory, crafting, gathering, building, needs, weather, day/night, wildlife and world simulation.
+- **Multiplayer:** authority, replication, sessions, matchmaking and dedicated-server integration contracts.
+
+## Architecture
+
+- `SKILL.md` — instructions for the AI orchestrator.
+- `game-design/` — briefs, game design documents and production templates.
+- `systems/` — reusable gameplay-system specifications.
+- `engines/unreal-engine/` — Unreal Engine adapter contract and setup guidance.
+- `pipelines/` — project creation, asset import, validation and packaging workflows.
+- `tools/` — dependency-light local diagnostics and project planning CLI.
+- `tests/` — automated tests for the local tooling.
+- `docs/` — architecture, validation, security and roadmap.
+
+The skill is designed to work with the separate `DSH-3D-Engine-Skill` for 3D asset creation. It should call that skill through documented interfaces rather than copying its implementation or bundling engine source code.
+
+## Quick start
+
+Requires Python 3.10+.
+
+```bash
+python tools/dsh_game.py doctor
+python tools/dsh_game.py plan --genre survival --platform windows --engine unreal --title "Ashfall"
+python -m unittest discover -s tests -v
+```
+
+On Windows, use `py -3` in place of `python` if needed.
+
+## Unreal Engine integration
+
+Set `DSH_GAME_UNREAL_EDITOR` to the Unreal Editor executable. The current adapter can inspect the configured installation and prepare documented editor workflows. Detecting an executable is **not** proof that editor automation is authorized or operational. Actual control requires a tested bridge (for example, an editor plugin, Python/Editor Utility workflow where supported, or a separately secured local agent).
+
+Do not put engine binaries, proprietary engine source, paid assets, credentials, signing keys, or user data in this repository.
+
+## Production principles
+
+1. Start with a playable vertical slice, not an oversized feature list.
+2. Keep game design, engine adapters, generated assets, and runtime code clearly separated.
+3. Validate every generated project by opening, building, running, and testing it in the target engine.
+4. Treat mobile, multiplayer, and high-end AAA as distinct production constraints.
+5. Use licensed assets and respect third-party code, model, music, voice, and marketplace licenses.
+6. Never claim a build, test, deployment, or editor action succeeded unless its result was observed.
+
+## Current limitations
+
+This initial foundation does not itself generate a finished commercial game. Unreal Editor automation, AI code generation, asset generation, multiplayer backend integration, mobile signing, and device-lab testing require additional adapters, credentials or local hardware and must be validated independently.
+
+See [ROADMAP.md](docs/ROADMAP.md), [VALIDATION.md](docs/VALIDATION.md), and [ADAPTERS.md](docs/ADAPTERS.md).
