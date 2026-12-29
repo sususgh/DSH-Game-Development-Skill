@@ -11,6 +11,7 @@
 - [x] Third-person character movement, camera and interaction
 - [x] Basic hunger, thirst and health component
 - [x] Resource pickup and prototype inventory
+- [x] Unreal Python greybox-level generation script
 - [ ] Compile and run in the target Unreal 5.9 installation
 - [ ] Add playable level, HUD, meshes and animations
 - [ ] Add automated editor/runtime smoke test
