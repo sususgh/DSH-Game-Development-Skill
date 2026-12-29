@@ -5,24 +5,26 @@
 - [x] Game brief / technical planning conventions
 - [x] Local diagnostic and plan CLI
 - [x] Unit tests and CI workflow
-- [ ] Validate against a real Unreal installation
 
-## Phase 2 — Unreal vertical slice
-- [ ] Secure local editor bridge
-- [ ] Automated project creation and editor task execution
-- [ ] One small playable third-person or FPS prototype
-- [ ] Asset import and automated smoke test
+## Phase 2 — Survival vertical-slice source
+- [x] Unreal C++ starter project descriptor and module
+- [x] Third-person character movement, camera and interaction
+- [x] Basic hunger, thirst and health component
+- [x] Resource pickup and prototype inventory
+- [ ] Compile and run in the target Unreal 5.9 installation
+- [ ] Add playable level, HUD, meshes and animations
+- [ ] Add automated editor/runtime smoke test
 
 ## Phase 3 — Genre kits
-- [ ] FPS/TPS gameplay kit
-- [ ] Survival gameplay kit
+- [ ] FPS/TPS weapon and combat kit
+- [ ] Survival crafting/building and save/load
 - [ ] Mobile touch/UI/performance profile
-- [ ] Save/load and progression templates
+- [ ] NPC behavior and navigation
 
 ## Phase 4 — Production capabilities
+- [ ] Secure local editor bridge
 - [ ] Multiplayer replication and dedicated-server testbed
 - [ ] Large-world streaming and content validation
-- [ ] Profiling dashboards and performance gates
 - [ ] Android/iOS device matrix and signing pipeline
 
 ## Phase 5 — Release readiness
