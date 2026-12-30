@@ -17,8 +17,11 @@
 - [ ] Add automated editor/runtime smoke test
 
 ## Phase 3 — Hybrid engine foundation
-- [ ] Automatic engine selection from requirements and verified local installations
-- [ ] Common adapter contract and capability reporting
+- [x] Initial explainable engine-selection rules and CLI
+- [x] Local executable discovery for Unreal, Unity and Godot
+- [x] Conservative automation status reporting (discovery is not editor control)
+- [ ] Common adapter contract implementation and capability reporting
+- [ ] Validate discovery/version probes on Windows, Linux and macOS
 - [ ] Unity adapter: detect, validate, create/open, build and smoke-test
 - [ ] Godot adapter: detect, validate, create/open, export and smoke-test
 - [ ] Blender asset pipeline and interchange validation
