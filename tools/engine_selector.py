@@ -109,6 +109,11 @@ def detect_engine(engine: str) -> dict[str, Any]:
     }
 
 
+def find_unreal() -> dict[str, Any]:
+    """Backward-compatible explicit Unreal discovery helper."""
+    return detect_engine("unreal")
+
+
 def discover_engines() -> dict[str, Any]:
     return {
         "host_os": platform.system().lower(),
@@ -118,7 +123,7 @@ def discover_engines() -> dict[str, Any]:
                 "installed": shutil.which("blender") is not None or
                             (os.name == "nt" and shutil.which("blender.exe") is not None),
                 "executable": shutil.which("blender") or shutil.which("blender.exe"),
-                "role": "3D asset workstation; not a runtime engine",
+                "role": "Blender is not a runtime engine; it is a shared 3D asset workstation independent of runtime engine selection",
             }
         },
     }
