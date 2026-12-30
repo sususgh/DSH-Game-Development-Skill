@@ -34,6 +34,11 @@ def erode_height_values(rows: list[list[int]], seed: int, droplets: int = 2500,
         water = 1.0
         sediment = 0.0
         for _step in range(max_steps):
+            # Keep the 3x3 neighborhood inside the grid; droplets reaching
+            # the boundary deposit their remaining sediment and terminate.
+            if x <= 1 or y <= 1 or x >= width - 2 or y >= height - 2:
+                grid[y][x] = min(1.0, grid[y][x] + sediment * 0.35)
+                break
             current = grid[y][x]
             lowest_x, lowest_y, lowest = x, y, current
             for oy in (-1, 0, 1):
