@@ -2,7 +2,7 @@
 
 An AI-orchestrated hybrid game development skill for planning, building, testing, optimizing and packaging games with Unreal Engine, Unity, Godot, Blender and connected AI development agents.
 
-**Project status:** Foundation / Phase 1. This repository provides workflows, project conventions, validation tools, and adapter contracts. It does not claim that unattended AAA production, mobile deployment, multiplayer infrastructure, or editor control is complete until each capability passes its integration tests.
+**Project status:** Foundation and early integration prototypes. Phase 1 tooling, initial asset-pipeline delegation, and first engine import/greybox scripts are present. Target-machine editor execution, build, and runtime acceptance are still pending. It does not claim that unattended AAA production, mobile deployment, multiplayer infrastructure, or editor control is complete until each capability passes its integration tests.
 
 ## Game targets
 
@@ -119,3 +119,8 @@ python tools/generate_terrain_heightmap.py --output Generated/Terrain/survival_i
 ```
 
 See [Procedural Terrain Guide](pipelines/PROCEDURAL_TERRAIN.md). The PNG and JSON sidecar are ready for review/import; the Landscape must still be imported and visually accepted in Unreal Editor.
+
+
+## Unreal survival greybox prototype
+
+The shared survival manifest describes a small island blockout. With a disposable level open in Unreal Editor 5.9 and the Python Editor Script Plugin enabled, run `engines/unreal/build_survival_greybox.py` via Tools → Execute Python Script. It creates named primitive placeholders, a PlayerStart, saves the current level and writes `Generated/Reports/unreal-greybox-report.json`. Read [UNREAL_SURVIVAL_GREYBOX.md](pipelines/UNREAL_SURVIVAL_GREYBOX.md) before running: the script does not delete existing actors and should first be used in a disposable level.
