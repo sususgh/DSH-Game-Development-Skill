@@ -135,3 +135,14 @@ python tools/generate_ecology_maps.py --output Generated/Terrain/survival_island
 ```
 
 See [Terrain Ecology Guide](pipelines/TERRAIN_ECOLOGY.md). Outputs are portable PNG data assets; in-editor Landscape material and foliage integration still requires Unreal acceptance testing.
+
+
+## Ecology asset scatter manifest
+
+Generate a deterministic placement manifest for trees, shrubs, flowers, grass and survival resource nodes:
+
+```bash
+python tools/scatter_ecology_assets.py --output Generated/Ecology/survival_ecology_scatter.json --width 257 --height 257 --seed 42 --droplets 1200 --max-steps 20 --world-size 100000 --cell-size 18 --max-instances 12000
+```
+
+See [Ecology Asset Scatter Guide](pipelines/ECOLOGY_ASSET_SCATTER.md). The output uses logical asset keys and Unreal-style transforms; actual mesh/Blueprint placement requires the next Unreal Editor integration milestone.
