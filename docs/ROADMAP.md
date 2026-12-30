@@ -28,7 +28,10 @@
 - [x] Initial survival resource GLB generation example
 - [x] Asset manifest and conservative GLB/glTF/FBX validation
 - [ ] Real BlenderDA execution and exported asset validation on Windows
-- [ ] Unreal/Unity/Godot import adapter and in-editor acceptance test
+- [x] Initial Unreal Editor Python manifest importer
+- [x] Initial Unity Editor manifest staging importer
+- [x] Initial Godot EditorScript manifest staging importer
+- [ ] In-editor acceptance test on the target machine for each engine
 - [ ] AI specialist-agent task orchestration and evidence tracking
 
 ## Phase 4 — Genre kits
