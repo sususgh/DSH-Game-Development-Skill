@@ -1,6 +1,6 @@
 # DSH Game Development Skill
 
-An AI-orchestrated game development skill for planning, building, testing, and packaging games with Unreal Engine and connected asset tools.
+An AI-orchestrated hybrid game development skill for planning, building, testing, optimizing and packaging games with Unreal Engine, Unity, Godot, Blender and connected AI development agents.
 
 **Project status:** Foundation / Phase 1. This repository provides workflows, project conventions, validation tools, and adapter contracts. It does not claim that unattended AAA production, mobile deployment, multiplayer infrastructure, or editor control is complete until each capability passes its integration tests.
 
@@ -17,13 +17,15 @@ An AI-orchestrated game development skill for planning, building, testing, and p
 - `SKILL.md` — instructions for the AI orchestrator.
 - `game-design/` — briefs, game design documents and production templates.
 - `systems/` — reusable gameplay-system specifications.
-- `engines/unreal-engine/` — Unreal Engine adapter contract and setup guidance.
+- `engines/` — engine-specific adapter contracts and setup guidance for Unreal, Unity and Godot.
+- `docs/ENGINE_SELECTION.md` — automatic engine-selection policy and hybrid workflow.
+- `docs/ENGINE_ADAPTER_CONTRACT.md` — common editor/build/test integration contract.
 - `pipelines/` — project creation, asset import, validation and packaging workflows.
 - `tools/` — dependency-light local diagnostics and project planning CLI.
 - `tests/` — automated tests for the local tooling.
 - `docs/` — architecture, validation, security and roadmap.
 
-The skill is designed to work with the separate `DSH-3D-Engine-Skill` for 3D asset creation. It should call that skill through documented interfaces rather than copying its implementation or bundling engine source code.
+The skill uses a hybrid engine architecture: Unreal for high-fidelity large-scale 3D, Unity for mobile and broad cross-platform projects, and Godot for lightweight/indie projects. Blender is the shared 3D asset workstation, not a runtime engine. AI specialist agents coordinate design, code, modeling, levels, QA and release. The skill works with the separate `DSH-3D-Engine-Skill` through documented interfaces rather than copying its implementation or bundling engine source code.
 
 ## Quick start
 
@@ -36,6 +38,10 @@ python -m unittest discover -s tests -v
 ```
 
 On Windows, use `py -3` in place of `python` if needed.
+
+## Engine selection and integration
+
+The orchestrator selects a primary runtime engine from the project requirements and verified local installations. See [ENGINE_SELECTION.md](docs/ENGINE_SELECTION.md) and [ENGINE_ADAPTER_CONTRACT.md](docs/ENGINE_ADAPTER_CONTRACT.md). Engine adapters must report exact versions and real operation results. Detecting an executable does not prove editor automation is connected.
 
 ## Unreal Engine integration
 
