@@ -8,6 +8,7 @@ from __future__ import annotations
 import os
 import platform
 import shutil
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -75,14 +76,36 @@ def detect_engine(engine: str) -> dict[str, Any]:
                 break
         except OSError:
             continue
+    version = None
+    version_check = "not_run"
+    if found:
+        version_args = {
+            "unreal": ["-version"],
+            "unity": ["-version"],
+            "godot": ["--version"],
+        }[engine]
+        try:
+            completed = subprocess.run(
+                [found, *version_args],
+                capture_output=True,
+                text=True,
+                timeout=8,
+                check=False,
+            )
+            output = (completed.stdout + "\\n" + completed.stderr).strip()
+            version = output.splitlines()[0][:240] if output else None
+            version_check = "reported" if completed.returncode == 0 and version else "unverified"
+        except (OSError, subprocess.TimeoutExpired) as exc:
+            version_check = type(exc).__name__
     return {
         "engine": engine,
         "installed": found is not None,
         "executable": found,
-        "version": None,
+        "version": version,
+        "version_check": version_check,
         "automation": "not_configured",
         "export_toolchains": "not_checked",
-        "note": "Executable discovery only; version, SDKs, export modules and editor automation require separate validation.",
+        "note": "Executable discovery/version probe only; SDKs, export modules and editor automation require separate validation.",
     }
 
 
