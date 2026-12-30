@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Small, dependency-free planner and environment diagnostic for DSH Game Skill."""
+"""Dependency-free CLI for DSH game planning and engine discovery."""
 from __future__ import annotations
 
 import argparse
@@ -9,41 +9,35 @@ import shutil
 import sys
 from pathlib import Path
 
-GENRES = ("aaa", "mobile", "fps", "tps", "survival", "hybrid")
-PLATFORMS = ("windows", "android", "ios", "linux")
-ENGINES = ("unreal",)
+from engine_selector import discover_engines, find_unreal, recommend_engine
 
-
-def find_unreal(explicit: str | None) -> str | None:
-    candidates = [
-        explicit,
-        os.environ.get("DSH_GAME_UNREAL_EDITOR"),
-        shutil.which("UnrealEditor"),
-        shutil.which("UnrealEditor.exe"),
-    ]
-    for candidate in candidates:
-        if candidate:
-            path = Path(candidate).expanduser()
-            if path.exists():
-                return str(path.resolve())
-            located = shutil.which(candidate)
-            if located:
-                return located
-    return None
+GENRES = ("aaa", "mobile", "fps", "tps", "survival", "hybrid", "2d", "indie", "puzzle")
+PLATFORMS = ("windows", "android", "ios", "linux", "web", "mobile")
+FIDELITIES = ("light", "balanced", "high")
+WORLD_SCALES = ("small", "medium", "large")
 
 
 def doctor(args: argparse.Namespace) -> int:
-    editor = find_unreal(args.unreal)
-    result = {
-        "python": sys.version.split()[0],
-        "python_supported": sys.version_info >= (3, 10),
-        "unreal_editor": editor,
-        "unreal_detected": editor is not None,
-        "automation_status": "not_configured",
-        "note": "Editor detection does not prove that an authenticated automation bridge is connected.",
-    }
+    result = discover_engines()
+    result["python"] = sys.version.split()[0]
+    result["python_supported"] = sys.version_info >= (3, 10)
+    if args.unreal:
+        path = Path(args.unreal).expanduser()
+        result["engines"]["unreal"]["installed"] = path.is_file()
+        result["engines"]["unreal"]["executable"] = str(path.resolve()) if path.is_file() else None
+    result["summary"] = "discovery_only"
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["python_supported"] else 2
+
+
+def select(args: argparse.Namespace) -> int:
+    inventory = discover_engines()
+    installed = {name: item["installed"] for name, item in inventory["engines"].items()}
+    result = recommend_engine(args.genre, args.platform, args.visual_fidelity, args.world_scale, installed)
+    result["project"] = {"title": args.title, "genre": args.genre, "platform": args.platform}
+    result["detected_engines"] = inventory["engines"]
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0
 
 
 def plan(args: argparse.Namespace) -> int:
@@ -54,25 +48,19 @@ def plan(args: argparse.Namespace) -> int:
         "tps": ["movement_camera", "weapon_states", "damage_validation", "animation"],
         "survival": ["resource_loop", "inventory", "crafting_building", "save_load", "world_simulation"],
         "hybrid": ["define_core_loop", "select_primary_genre", "vertical_slice"],
+        "2d": ["core_loop", "input", "ui", "level_flow"],
+        "indie": ["core_loop", "scope_budget", "asset_pipeline", "release_plan"],
+        "puzzle": ["puzzle_rules", "level_authoring", "hint_system", "accessibility"],
     }[args.genre]
     output = {
-        "title": args.title,
-        "genre": args.genre,
-        "platform": args.platform,
-        "engine": args.engine,
-        "phase": "prototype",
+        "title": args.title, "genre": args.genre, "platform": args.platform,
+        "engine": args.engine, "phase": "prototype",
         "recommended_first_milestone": "playable_vertical_slice",
         "systems_to_scope": profile,
-        "next_steps": [
-            "Complete game-design/GAME_BRIEF_TEMPLATE.md",
-            "Set a minimum hardware and performance target",
-            "Create a minimal Unreal project and validate one playable loop",
-            "Record build and runtime test evidence",
-        ],
-        "limitations": [
-            "This command plans work; it does not create or control an Unreal project.",
-            "Editor automation and packaging require a configured and validated adapter.",
-        ],
+        "next_steps": ["Complete the game design brief", "Inspect installed engines and target SDKs",
+                       "Build a proof-of-capability project", "Record build and runtime test evidence"],
+        "limitations": ["Planning does not create or control an engine project.",
+                        "Editor automation and packaging require a configured and validated adapter."],
     }
     print(json.dumps(output, ensure_ascii=False, indent=2))
     return 0
@@ -81,13 +69,20 @@ def plan(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="DSH Game Development Skill helper")
     sub = parser.add_subparsers(dest="command", required=True)
-    p_doctor = sub.add_parser("doctor", help="Inspect Python and Unreal Editor availability")
-    p_doctor.add_argument("--unreal", help="Path to Unreal Editor executable")
+    p_doctor = sub.add_parser("doctor", help="Discover local game engines and asset tools")
+    p_doctor.add_argument("--unreal", help="Optional explicit Unreal Editor executable path")
     p_doctor.set_defaults(func=doctor)
+    p_select = sub.add_parser("select-engine", help="Recommend a runtime engine from project requirements")
+    p_select.add_argument("--genre", choices=GENRES, required=True)
+    p_select.add_argument("--platform", choices=PLATFORMS, required=True)
+    p_select.add_argument("--visual-fidelity", choices=FIDELITIES, default="balanced")
+    p_select.add_argument("--world-scale", choices=WORLD_SCALES, default="medium")
+    p_select.add_argument("--title", default="Untitled Game")
+    p_select.set_defaults(func=select)
     p_plan = sub.add_parser("plan", help="Create a starter game-development plan")
     p_plan.add_argument("--genre", choices=GENRES, required=True)
     p_plan.add_argument("--platform", choices=PLATFORMS, required=True)
-    p_plan.add_argument("--engine", choices=ENGINES, default="unreal")
+    p_plan.add_argument("--engine", choices=("unreal", "unity", "godot"), default="unreal")
     p_plan.add_argument("--title", default="Untitled Game")
     p_plan.set_defaults(func=plan)
     return parser
