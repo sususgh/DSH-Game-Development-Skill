@@ -177,7 +177,7 @@ def recommend_engine(genre: str, platform_target: str, visual_fidelity: str = "b
         "alternatives": ranked[1:],
         "detected_installation": installed_selected,
         "available_fallback": fallback,
-        "blender_role": "shared asset workstation; independent of runtime engine selection",
+        "blender_role": "Blender is not a runtime engine; it is a shared asset workstation independent of runtime engine selection",
         "automation_status": "not_assessed",
         "warning": "Heuristic recommendation only. Confirm exact engine version, target SDK/export support, project plugins, hardware, licensing and a proof-of-capability build before committing.",
     }
