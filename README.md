@@ -22,6 +22,7 @@ An AI-orchestrated hybrid game development skill for planning, building, testing
 - `docs/ENGINE_ADAPTER_CONTRACT.md` — common editor/build/test integration contract.
 - `pipelines/` — project creation, asset import, validation and packaging workflows.
 - `pipelines/ASSET_PIPELINE.md` — Blender-to-engine asset workflow using the separate DSH 3D Skill.
+- `pipelines/ENGINE_IMPORT_ADAPTERS.md` — Unreal, Unity and Godot manifest-based import adapters.
 - `tools/` — dependency-light local diagnostics and project planning CLI.
 - `tests/` — automated tests for the local tooling.
 - `docs/` — architecture, validation, security and roadmap.
