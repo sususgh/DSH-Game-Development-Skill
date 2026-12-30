@@ -24,7 +24,11 @@
 - [ ] Validate discovery/version probes on Windows, Linux and macOS
 - [ ] Unity adapter: detect, validate, create/open, build and smoke-test
 - [ ] Godot adapter: detect, validate, create/open, export and smoke-test
-- [ ] Blender asset pipeline and interchange validation
+- [x] Game-side Blender delegation through the separate DSH-3D-Engine-Skill CLI
+- [x] Initial survival resource GLB generation example
+- [x] Asset manifest and conservative GLB/glTF/FBX validation
+- [ ] Real BlenderDA execution and exported asset validation on Windows
+- [ ] Unreal/Unity/Godot import adapter and in-editor acceptance test
 - [ ] AI specialist-agent task orchestration and evidence tracking
 
 ## Phase 4 — Genre kits
