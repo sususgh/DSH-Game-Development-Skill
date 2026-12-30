@@ -26,6 +26,7 @@ def doctor(args: argparse.Namespace) -> int:
         result["engines"]["unreal"]["installed"] = path.is_file()
         result["engines"]["unreal"]["executable"] = str(path.resolve()) if path.is_file() else None
     result["summary"] = "discovery_only"
+    result["automation_status"] = "not_assessed"
     print(json.dumps(result, ensure_ascii=False, indent=2))
     return 0 if result["python_supported"] else 2
 
@@ -43,6 +44,7 @@ def select(args: argparse.Namespace) -> int:
 def plan(args: argparse.Namespace) -> int:
     profile = {
         "aaa": ["vertical_slice", "world_streaming", "content_budgets", "profiling"],
+        "mobile": ["touch_controls", "safe_areas", "device_tiers", "thermal_memory_budgets"],
         "mobile": ["touch_controls", "safe_areas", "device_tiers", "thermal_memory_budgets"],
         "fps": ["movement_camera", "weapon_states", "damage_validation", "bot_ai"],
         "tps": ["movement_camera", "weapon_states", "damage_validation", "animation"],
