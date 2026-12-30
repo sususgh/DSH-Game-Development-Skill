@@ -68,3 +68,19 @@ See [ROADMAP.md](docs/ROADMAP.md), [VALIDATION.md](docs/VALIDATION.md), and [ADA
 ## Survival prototype template
 
 A first Unreal Engine 5.9 C++ survival-game starter project is available at [templates/UnrealSurvivalPrototype](templates/UnrealSurvivalPrototype/README.md). It includes a third-person character, movement and interaction input, hunger/thirst/health stats, resource pickups, and a prototype inventory map. It is source scaffolding only: it still needs a level, art, animation, HUD, editor compilation and runtime validation in the target Unreal installation.
+
+
+## First hybrid engine discovery and selection CLI
+
+Run the dependency-free helper with Python 3.10+:
+
+```bash
+python tools/dsh_game.py doctor
+python tools/dsh_game.py select-engine --genre aaa --platform windows --visual-fidelity high --world-scale large
+python tools/dsh_game.py select-engine --genre mobile --platform android
+python tools/dsh_game.py select-engine --genre 2d --platform windows --visual-fidelity light --world-scale small
+```
+
+The `doctor` command searches common executable locations and PATH for Unreal Editor, Unity Editor, Godot and Blender. Set `DSH_GAME_UNREAL_EDITOR`, `UNITY_EDITOR`, or `GODOT4` to point to a specific executable when automatic discovery cannot find it. The selector emits an explainable heuristic recommendation and reports whether the recommended engine was detected.
+
+This first milestone does **not** create projects, install engines, verify export SDKs, or control editors. It reports automation as `not_configured` until a secure adapter is implemented and tested. A recommended engine that is not installed is not silently replaced; any detected fallback is shown separately.
