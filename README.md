@@ -124,3 +124,14 @@ See [Procedural Terrain Guide](pipelines/PROCEDURAL_TERRAIN.md). The PNG and JSO
 ## Unreal survival greybox prototype
 
 The shared survival manifest describes a small island blockout. With a disposable level open in Unreal Editor 5.9 and the Python Editor Script Plugin enabled, run `engines/unreal/build_survival_greybox.py` via Tools → Execute Python Script. It creates named primitive placeholders, a PlayerStart, saves the current level and writes `Generated/Reports/unreal-greybox-report.json`. Read [UNREAL_SURVIVAL_GREYBOX.md](pipelines/UNREAL_SURVIVAL_GREYBOX.md) before running: the script does not delete existing actors and should first be used in a disposable level.
+
+
+## Terrain erosion and ecology masks
+
+Generate an eroded survival island heightmap plus forest, grassland, rock and wetland masks:
+
+```bash
+python tools/generate_ecology_maps.py --output Generated/Terrain/survival_island_eroded.png --width 1009 --height 1009 --seed 42 --droplets 2500 --max-steps 24
+```
+
+See [Terrain Ecology Guide](pipelines/TERRAIN_ECOLOGY.md). Outputs are portable PNG data assets; in-editor Landscape material and foliage integration still requires Unreal acceptance testing.
