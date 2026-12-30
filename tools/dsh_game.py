@@ -9,7 +9,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from engine_selector import discover_engines, find_unreal, recommend_engine
+from engine_selector import discover_engines, recommend_engine
 
 GENRES = ("aaa", "mobile", "fps", "tps", "survival", "hybrid", "2d", "indie", "puzzle")
 PLATFORMS = ("windows", "android", "ios", "linux", "web", "mobile")
