@@ -31,7 +31,10 @@
 - [x] Initial Unreal Editor Python manifest importer
 - [x] Initial Unity Editor manifest staging importer
 - [x] Initial Godot EditorScript manifest staging importer
-- [ ] In-editor acceptance test on the target machine for each engine
+- [x] Unreal importer can place manifest-configured StaticMesh assets into the open level and save a JSON report
+- [x] Sample survival manifest path aligned with Blender export location
+- [ ] Execute Unreal import/placement in the target UE 5.9 project and inspect report/level
+- [ ] In-editor acceptance test on the target machine for Unity and Godot
 - [ ] AI specialist-agent task orchestration and evidence tracking
 
 ## Phase 4 — Genre kits
