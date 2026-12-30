@@ -18,12 +18,20 @@ Resolve these items from the conversation. Ask only for essential missing inform
 
 If the user says "start" without details, create a clearly labelled starter brief with conservative assumptions rather than blocking.
 
-## Routing
-1. Use Unreal Engine for game runtime, gameplay framework, levels, materials, animation, physics, UI, packaging, and profiling.
-2. Use the separate DSH 3D Engine Skill for 3D modelling and asset preparation when available. Do not duplicate its implementation.
-3. Keep platform-specific work in platform profiles; do not assume a desktop build is mobile-ready.
-4. For multiplayer, define authority, replication, session lifecycle, abuse prevention, and server costs before implementation.
-5. For AI-generated code/assets, track provenance and license/usage constraints.
+## Hybrid engine routing and selection
+1. Select one primary runtime engine from the game brief and verified local environment; consult `docs/ENGINE_SELECTION.md`.
+2. Evaluate Unreal Engine first for high-fidelity 3D, AAA-style production, large worlds and complex simulation.
+3. Evaluate Unity first for mobile-first Android/iOS and broad cross-platform projects; compare Godot when the scope is lightweight.
+4. Evaluate Godot first for lightweight 2D, indie and compact projects.
+5. Use Blender as the shared 3D asset workstation for modeling, UVs, materials, rigging, animation and conversion. Blender is not a game runtime engine.
+6. Use the separate DSH 3D Engine Skill for asset production when available. Integrate through documented interfaces; do not duplicate its implementation.
+7. Use engine-specific adapters with explicit capabilities. Detection is not editor control; editor control requires an authenticated, permission-scoped bridge.
+8. Keep platform-specific work in platform profiles; never assume a desktop build is mobile-ready.
+9. For multiplayer, define authority, replication, session lifecycle, abuse prevention and server costs before implementation.
+10. Track provenance and license/usage constraints for generated and imported code/assets.
+
+## AI agent roles
+Coordinate specialist agents for production/orchestration, game design, programming, technical art/modeling, level design, QA, performance and release. Assign explicit tasks, dependencies, permissions and acceptance evidence. An agent's plan or script is not proof that the corresponding operation succeeded.
 
 ## Production workflow
 1. Write a concise Game Design Brief and identify the core gameplay loop.
