@@ -29,6 +29,8 @@ The C++ character has no art assets by design. Assign a skeletal mesh and animat
 
 ## Current limitations
 
+- No authored level is included in the C++ starter project itself; use the documented Unreal Editor Python greybox scripts to create a disposable test level. The generated blockout is not a finished art level.
+
 - No finished art level, character mesh, animations, weapon system, enemy AI, crafting UI, save/load, networking, or mobile input is included yet. A Python editor script can generate a basic greybox test level; its resource markers are not interactive pickups.
 - Inventory is an in-memory prototype map, not a persistent item/equipment framework.
 - This template has not yet been compiled in an Unreal 5.9 editor in the target user's environment. Treat it as source scaffolding until that build is verified.
