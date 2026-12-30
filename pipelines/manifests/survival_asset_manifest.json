@@ -28,5 +28,258 @@
         ]
       }
     }
-  ]
+  ],
+  "world_layout": {
+    "schema_version": 1,
+    "description": "Small survival island greybox blockout with a central spawn, perimeter forest, resource nodes and a shelter.",
+    "objects": [
+      {
+        "name": "Ground_Main",
+        "kind": "cube",
+        "location": [
+          0,
+          0,
+          -100
+        ],
+        "scale": [
+          30,
+          30,
+          1
+        ]
+      },
+      {
+        "name": "Player_Start",
+        "kind": "player_start",
+        "location": [
+          0,
+          0,
+          120
+        ]
+      },
+      {
+        "name": "Shelter_Floor",
+        "kind": "cube",
+        "location": [
+          650,
+          0,
+          20
+        ],
+        "scale": [
+          5,
+          4,
+          0.2
+        ]
+      },
+      {
+        "name": "Shelter_Wall_Back",
+        "kind": "cube",
+        "location": [
+          850,
+          0,
+          170
+        ],
+        "scale": [
+          0.2,
+          4,
+          1.5
+        ]
+      },
+      {
+        "name": "Shelter_Wall_Left",
+        "kind": "cube",
+        "location": [
+          650,
+          -380,
+          170
+        ],
+        "scale": [
+          2,
+          0.2,
+          1.5
+        ]
+      },
+      {
+        "name": "Shelter_Wall_Right",
+        "kind": "cube",
+        "location": [
+          650,
+          380,
+          170
+        ],
+        "scale": [
+          2,
+          0.2,
+          1.5
+        ]
+      },
+      {
+        "name": "Shelter_Roof",
+        "kind": "cube",
+        "location": [
+          650,
+          0,
+          340
+        ],
+        "scale": [
+          2.2,
+          4.2,
+          0.2
+        ]
+      },
+      {
+        "name": "Road_Main",
+        "kind": "cube",
+        "location": [
+          300,
+          0,
+          5
+        ],
+        "scale": [
+          12,
+          1.2,
+          0.05
+        ]
+      },
+      {
+        "name": "Resource_Rock_A",
+        "kind": "sphere",
+        "location": [
+          -450,
+          250,
+          70
+        ],
+        "scale": [
+          1.5,
+          1.1,
+          0.9
+        ]
+      },
+      {
+        "name": "Resource_Rock_B",
+        "kind": "sphere",
+        "location": [
+          -700,
+          -250,
+          60
+        ],
+        "scale": [
+          1.1,
+          1.3,
+          0.8
+        ]
+      },
+      {
+        "name": "Tree_Trunk_A",
+        "kind": "cylinder",
+        "location": [
+          -1000,
+          700,
+          160
+        ],
+        "scale": [
+          0.35,
+          0.35,
+          3
+        ]
+      },
+      {
+        "name": "Tree_Canopy_A",
+        "kind": "sphere",
+        "location": [
+          -1000,
+          700,
+          430
+        ],
+        "scale": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "name": "Tree_Trunk_B",
+        "kind": "cylinder",
+        "location": [
+          -1200,
+          -650,
+          160
+        ],
+        "scale": [
+          0.35,
+          0.35,
+          3
+        ]
+      },
+      {
+        "name": "Tree_Canopy_B",
+        "kind": "sphere",
+        "location": [
+          -1200,
+          -650,
+          430
+        ],
+        "scale": [
+          2.1,
+          2.1,
+          2.1
+        ]
+      },
+      {
+        "name": "Tree_Trunk_C",
+        "kind": "cylinder",
+        "location": [
+          1200,
+          850,
+          160
+        ],
+        "scale": [
+          0.35,
+          0.35,
+          3
+        ]
+      },
+      {
+        "name": "Tree_Canopy_C",
+        "kind": "sphere",
+        "location": [
+          1200,
+          850,
+          430
+        ],
+        "scale": [
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "name": "Tree_Trunk_D",
+        "kind": "cylinder",
+        "location": [
+          1300,
+          -850,
+          160
+        ],
+        "scale": [
+          0.35,
+          0.35,
+          3
+        ]
+      },
+      {
+        "name": "Tree_Canopy_D",
+        "kind": "sphere",
+        "location": [
+          1300,
+          -850,
+          430
+        ],
+        "scale": [
+          2,
+          2,
+          2
+        ]
+      }
+    ]
+  }
 }
