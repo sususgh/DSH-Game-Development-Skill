@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "project": "DSH Survival Prototype",
+  "target_engine": "unreal",
+  "assets": [
+    {
+      "name": "survival_rock_low",
+      "path": "Generated/Assets/survival_rock_low.glb",
+      "format": "glb",
+      "units": "meters",
+      "scale": [1.0, 1.0, 1.0],
+      "purpose": "world resource pickup mesh"
+    }
+  ]
+}
