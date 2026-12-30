@@ -21,6 +21,7 @@ An AI-orchestrated hybrid game development skill for planning, building, testing
 - `docs/ENGINE_SELECTION.md` — automatic engine-selection policy and hybrid workflow.
 - `docs/ENGINE_ADAPTER_CONTRACT.md` — common editor/build/test integration contract.
 - `pipelines/` — project creation, asset import, validation and packaging workflows.
+- `pipelines/ASSET_PIPELINE.md` — Blender-to-engine asset workflow using the separate DSH 3D Skill.
 - `tools/` — dependency-light local diagnostics and project planning CLI.
 - `tests/` — automated tests for the local tooling.
 - `docs/` — architecture, validation, security and roadmap.
@@ -84,3 +85,15 @@ python tools/dsh_game.py select-engine --genre 2d --platform windows --visual-fi
 The `doctor` command searches common executable locations and PATH for Unreal Editor, Unity Editor, Godot and Blender. Set `DSH_GAME_UNREAL_EDITOR`, `UNITY_EDITOR`, or `GODOT4` to point to a specific executable when automatic discovery cannot find it. The selector emits an explainable heuristic recommendation and reports whether the recommended engine was detected.
 
 This first milestone does **not** create projects, install engines, verify export SDKs, or control editors. It reports automation as `not_configured` until a secure adapter is implemented and tested. A recommended engine that is not installed is not silently replaced; any detected fallback is shown separately.
+
+
+## Blender-to-engine asset pipeline
+
+The game Skill delegates Blender execution to the separate DSH-3D-Engine-Skill rather than duplicating its modeling code. Configure `DSH_3D_SKILL_ROOT`, then run:
+
+```powershell
+py -3 tools/asset_pipeline.py run-blender --script pipelines/blender/create_survival_rock.py --output Generated/Assets/survival_rock_low.glb
+py -3 tools/asset_pipeline.py validate --manifest pipelines/manifests/survival_asset_manifest.json
+```
+
+See [Asset Pipeline](pipelines/ASSET_PIPELINE.md). The sample creates a simple low-poly resource rock; actual BlenderDA execution and target-engine import still require machine-side verification.
