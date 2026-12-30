@@ -33,7 +33,8 @@
 - [x] Initial Godot EditorScript manifest staging importer
 - [x] Unreal importer can place manifest-configured StaticMesh assets into the open level and save a JSON report
 - [x] Sample survival manifest path aligned with Blender export location
-- [ ] Execute Unreal import/placement in the target UE 5.9 project and inspect report/level
+- [x] Add manifest-driven Unreal survival greybox generator (ground, shelter, road, resource placeholders, trees and PlayerStart)
+- [ ] Execute Unreal import/placement and greybox generation in the target UE 5.9 project and inspect report/level
 - [ ] In-editor acceptance test on the target machine for Unity and Godot
 - [ ] AI specialist-agent task orchestration and evidence tracking
 
