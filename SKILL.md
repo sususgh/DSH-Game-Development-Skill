@@ -38,7 +38,7 @@ Coordinate specialist agents for production/orchestration, game design, programm
 2. Produce a technical design and a dependency-aware milestone plan.
 3. Create a minimal project skeleton and one playable vertical slice.
 4. Implement systems in small, independently testable increments.
-5. Import and validate assets; enforce naming, scale, collision, texture and performance budgets.
+5. Delegate modeling/asset creation to the separate DSH-3D-Engine-Skill using its documented CLI; validate exported files against a game-side asset manifest, then import and verify them in the selected runtime engine. Enforce naming, scale, collision, texture and performance budgets.
 6. Run automated tests, editor/build checks, and target-device tests.
 7. Package only after platform-specific validation; report artifacts and known limitations.
 
