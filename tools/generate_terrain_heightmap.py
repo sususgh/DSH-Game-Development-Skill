@@ -28,8 +28,12 @@ def _smooth_noise(x: float, y: float, rng: random.Random, scale: float) -> float
     fx = fx * fx * (3.0 - 2.0 * fx)
     fy = fy * fy * (3.0 - 2.0 * fy)
     def value(px: int, py: int) -> float:
-        local = random.Random((px * 73856093) ^ (py * 19349663) ^ rng.seed_value)
-        return local.uniform(-1.0, 1.0)
+        # Fast integer hash: avoid constructing millions of Random instances
+        # for production-sized heightmaps.
+        n = (px * 374761393 + py * 668265263 + rng.seed_value * 1442695041) & 0xFFFFFFFF
+        n = ((n ^ (n >> 13)) * 1274126177) & 0xFFFFFFFF
+        n ^= n >> 16
+        return (n / 0xFFFFFFFF) * 2.0 - 1.0
     a = value(ix, iy) * (1-fx) + value(ix+1, iy) * fx
     b = value(ix, iy+1) * (1-fx) + value(ix+1, iy+1) * fx
     return a * (1-fy) + b * fy
